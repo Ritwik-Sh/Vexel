@@ -1,0 +1,556 @@
+/* ==========================================================================
+   VEXEL Design Tokens — Centralised CSS Variable Theme System
+   Includes authentic open-source VS Code themes:
+   Obsidian (default), Catppuccin Mocha, Ayu Dark, GitHub Dark, Tokyo Night,
+   One Dark Pro, Dracula, Gruvbox Dark, GitHub Light, Catppuccin Latte.
+   ========================================================================== */
+
+:root {
+  /* Layout & Typography */
+  --navbar-height: 44px;
+  --sidebar-width: 244px;
+
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-full: 9999px;
+
+  --font-sans: "SF Pro Text", "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "SF Mono", "Geist Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 20px 56px rgba(0, 0, 0, 0.65);
+  --shadow-glow: 0 1px 2px rgba(0, 0, 0, 0.4);
+
+  --scrollbar-track: transparent;
+}
+
+/* 1. Obsidian (Neutral Graphite) */
+[data-theme="obsidian"] {
+  --brand-cyan: #22d3ee;
+  --brand-blue: #3b82f6;
+  --brand-indigo: #6366f1;
+  --brand-violet: #8b5cf6;
+
+  --background: #0b0b0d;
+  --surface: #0f0f12;
+  --surface-elevated: #141418;
+  --surface-hover: #1b1b21;
+  --surface-active: #202028;
+
+  --foreground: #d4d4d8;
+  --foreground-strong: #f4f4f5;
+  --muted: #8a8a93;
+  --muted-foreground: #5c5c66;
+
+  --primary: #3b82f6;
+  --primary-hover: #5294ff;
+  --primary-foreground: #ffffff;
+  --primary-soft: color-mix(in srgb, var(--primary) 13%, transparent);
+
+  --accent: #60a5fa;
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+  --accent-secondary: #818cf8;
+  --accent-violet: #a78bfa;
+
+  --border: rgba(255, 255, 255, 0.065);
+  --border-strong: rgba(255, 255, 255, 0.13);
+
+  --success: #4ade80;
+  --success-soft: color-mix(in srgb, var(--success) 10%, transparent);
+  --warning: #e5a93d;
+  --warning-soft: color-mix(in srgb, var(--warning) 10%, transparent);
+  --error: #f87171;
+  --error-soft: color-mix(in srgb, var(--error) 10%, transparent);
+  --info: #60a5fa;
+  --info-soft: color-mix(in srgb, var(--info) 10%, transparent);
+
+  --overlay-backdrop: rgba(0, 0, 0, 0.62);
+  --editor-border: #24242b;
+  --editor-selection: #3b82f630;
+
+  --syntax-keyword: #93a3f8;
+  --syntax-string: #7dd3a8;
+  --syntax-number: #e5b869;
+  --syntax-comment: #5c6370;
+  --syntax-function: #79b8ff;
+  --syntax-type: #c4a7e7;
+  --syntax-operator: #9aa0aa;
+
+  --scrollbar-thumb: rgba(255, 255, 255, 0.1);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.2);
+}
+
+/* 2. Catppuccin Mocha */
+[data-theme="catppuccin-mocha"] {
+  --background: #11111b;
+  --surface: #181825;
+  --surface-elevated: #1e1e2e;
+  --surface-hover: #252538;
+  --surface-active: #313244;
+
+  --foreground: #cdd6f4;
+  --foreground-strong: #f5e0dc;
+  --muted: #a6adc8;
+  --muted-foreground: #6c7086;
+
+  --primary: #cba6f7;
+  --primary-hover: #d8bcf9;
+  --primary-foreground: #11111b;
+  --primary-soft: color-mix(in srgb, var(--primary) 15%, transparent);
+
+  --accent: #89b4fa;
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-secondary: #b4befe;
+  --accent-violet: #cba6f7;
+
+  --border: rgba(205, 214, 244, 0.08);
+  --border-strong: rgba(205, 214, 244, 0.16);
+
+  --success: #a6e3a1;
+  --success-soft: color-mix(in srgb, var(--success) 12%, transparent);
+  --warning: #f9e2af;
+  --warning-soft: color-mix(in srgb, var(--warning) 12%, transparent);
+  --error: #f38ba8;
+  --error-soft: color-mix(in srgb, var(--error) 12%, transparent);
+  --info: #89dceb;
+  --info-soft: color-mix(in srgb, var(--info) 12%, transparent);
+
+  --overlay-backdrop: rgba(17, 17, 27, 0.72);
+  --editor-border: #313244;
+  --editor-selection: #585b7066;
+
+  --syntax-keyword: #cba6f7;
+  --syntax-string: #a6e3a1;
+  --syntax-number: #fab387;
+  --syntax-comment: #6c7086;
+  --syntax-function: #89b4fa;
+  --syntax-type: #f9e2af;
+  --syntax-operator: #94e2d5;
+
+  --scrollbar-thumb: rgba(166, 173, 200, 0.18);
+  --scrollbar-thumb-hover: rgba(166, 173, 200, 0.32);
+}
+
+/* 3. Ayu Dark */
+[data-theme="ayu-dark"] {
+  --background: #0b0e14;
+  --surface: #0f131a;
+  --surface-elevated: #141923;
+  --surface-hover: #1a202c;
+  --surface-active: #222937;
+
+  --foreground: #bfbdb6;
+  --foreground-strong: #e6e1cf;
+  --muted: #8a8f98;
+  --muted-foreground: #565b66;
+
+  --primary: #e6b450;
+  --primary-hover: #f0c46c;
+  --primary-foreground: #0b0e14;
+  --primary-soft: color-mix(in srgb, var(--primary) 14%, transparent);
+
+  --accent: #39bae6;
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-secondary: #59c2ff;
+  --accent-violet: #d2a6ff;
+
+  --border: rgba(191, 189, 182, 0.08);
+  --border-strong: rgba(191, 189, 182, 0.15);
+
+  --success: #aad94c;
+  --success-soft: color-mix(in srgb, var(--success) 11%, transparent);
+  --warning: #ffb454;
+  --warning-soft: color-mix(in srgb, var(--warning) 11%, transparent);
+  --error: #f07178;
+  --error-soft: color-mix(in srgb, var(--error) 11%, transparent);
+  --info: #59c2ff;
+  --info-soft: color-mix(in srgb, var(--info) 11%, transparent);
+
+  --overlay-backdrop: rgba(11, 14, 20, 0.72);
+  --editor-border: #1e2430;
+  --editor-selection: #409fff38;
+
+  --syntax-keyword: #ff8f40;
+  --syntax-string: #aad94c;
+  --syntax-number: #d2a6ff;
+  --syntax-comment: #636a72;
+  --syntax-function: #ffb454;
+  --syntax-type: #59c2ff;
+  --syntax-operator: #f29668;
+
+  --scrollbar-thumb: rgba(191, 189, 182, 0.15);
+  --scrollbar-thumb-hover: rgba(191, 189, 182, 0.28);
+}
+
+/* 4. GitHub Dark */
+[data-theme="github-dark"] {
+  --background: #010409;
+  --surface: #0d1117;
+  --surface-elevated: #161b22;
+  --surface-hover: #1c2128;
+  --surface-active: #21262d;
+
+  --foreground: #c9d1d9;
+  --foreground-strong: #f0f6fc;
+  --muted: #8b949e;
+  --muted-foreground: #6e7681;
+
+  --primary: #2f81f7;
+  --primary-hover: #58a6ff;
+  --primary-foreground: #ffffff;
+  --primary-soft: color-mix(in srgb, var(--primary) 15%, transparent);
+
+  --accent: #58a6ff;
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-secondary: #d2a8ff;
+  --accent-violet: #a371f7;
+
+  --border: rgba(240, 246, 252, 0.08);
+  --border-strong: rgba(240, 246, 252, 0.16);
+
+  --success: #3fb950;
+  --success-soft: color-mix(in srgb, var(--success) 12%, transparent);
+  --warning: #d29922;
+  --warning-soft: color-mix(in srgb, var(--warning) 12%, transparent);
+  --error: #f85149;
+  --error-soft: color-mix(in srgb, var(--error) 12%, transparent);
+  --info: #58a6ff;
+  --info-soft: color-mix(in srgb, var(--info) 12%, transparent);
+
+  --overlay-backdrop: rgba(1, 4, 9, 0.72);
+  --editor-border: #30363d;
+  --editor-selection: #388bfd40;
+
+  --syntax-keyword: #ff7b72;
+  --syntax-string: #a5d6ff;
+  --syntax-number: #79c0ff;
+  --syntax-comment: #8b949e;
+  --syntax-function: #d2a8ff;
+  --syntax-type: #ffa657;
+  --syntax-operator: #79c0ff;
+
+  --scrollbar-thumb: rgba(139, 148, 158, 0.22);
+  --scrollbar-thumb-hover: rgba(139, 148, 158, 0.38);
+}
+
+/* 5. Tokyo Night (Default Theme) */
+:root,
+[data-theme="dark"],
+[data-theme="tokyo-night"] {
+  --background: #16161e;
+  --surface: #1a1b26;
+  --surface-elevated: #202230;
+  --surface-hover: #24283b;
+  --surface-active: #292e42;
+
+  --foreground: #c0caf5;
+  --foreground-strong: #e5e9fc;
+  --muted: #9aa5ce;
+  --muted-foreground: #565f89;
+
+  --primary: #7aa2f7;
+  --primary-hover: #96b6fa;
+  --primary-foreground: #16161e;
+  --primary-soft: color-mix(in srgb, var(--primary) 16%, transparent);
+
+  --accent: #7dcfff;
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-secondary: #bb9af7;
+  --accent-violet: #9d7cd8;
+
+  --border: rgba(192, 202, 245, 0.08);
+  --border-strong: rgba(192, 202, 245, 0.16);
+
+  --success: #9ece6a;
+  --success-soft: color-mix(in srgb, var(--success) 12%, transparent);
+  --warning: #e0af68;
+  --warning-soft: color-mix(in srgb, var(--warning) 12%, transparent);
+  --error: #f7768e;
+  --error-soft: color-mix(in srgb, var(--error) 12%, transparent);
+  --info: #7dcfff;
+  --info-soft: color-mix(in srgb, var(--info) 12%, transparent);
+
+  --overlay-backdrop: rgba(22, 22, 30, 0.72);
+  --editor-border: #292e42;
+  --editor-selection: #364a8266;
+
+  --syntax-keyword: #bb9af7;
+  --syntax-string: #9ece6a;
+  --syntax-number: #ff9e64;
+  --syntax-comment: #565f89;
+  --syntax-function: #7aa2f7;
+  --syntax-type: #2ac3de;
+  --syntax-operator: #89ddff;
+
+  --scrollbar-thumb: rgba(154, 165, 206, 0.18);
+  --scrollbar-thumb-hover: rgba(154, 165, 206, 0.32);
+}
+
+/* 6. One Dark Pro */
+[data-theme="one-dark"] {
+  --background: #1e2227;
+  --surface: #21252b;
+  --surface-elevated: #282c34;
+  --surface-hover: #2c313c;
+  --surface-active: #323842;
+
+  --foreground: #abb2bf;
+  --foreground-strong: #e2e6ee;
+  --muted: #828997;
+  --muted-foreground: #5c6370;
+
+  --primary: #61afef;
+  --primary-hover: #7bc0f7;
+  --primary-foreground: #1e2227;
+  --primary-soft: color-mix(in srgb, var(--primary) 15%, transparent);
+
+  --accent: #56b6c2;
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-secondary: #c678dd;
+  --accent-violet: #c678dd;
+
+  --border: rgba(171, 178, 191, 0.09);
+  --border-strong: rgba(171, 178, 191, 0.18);
+
+  --success: #98c379;
+  --success-soft: color-mix(in srgb, var(--success) 12%, transparent);
+  --warning: #e5c07b;
+  --warning-soft: color-mix(in srgb, var(--warning) 12%, transparent);
+  --error: #e06c75;
+  --error-soft: color-mix(in srgb, var(--error) 12%, transparent);
+  --info: #61afef;
+  --info-soft: color-mix(in srgb, var(--info) 12%, transparent);
+
+  --overlay-backdrop: rgba(20, 23, 28, 0.72);
+  --editor-border: #3a3f4b;
+  --editor-selection: #3e445199;
+
+  --syntax-keyword: #c678dd;
+  --syntax-string: #98c379;
+  --syntax-number: #d19a66;
+  --syntax-comment: #5c6370;
+  --syntax-function: #61afef;
+  --syntax-type: #e5c07b;
+  --syntax-operator: #56b6c2;
+
+  --scrollbar-thumb: rgba(130, 137, 151, 0.22);
+  --scrollbar-thumb-hover: rgba(130, 137, 151, 0.36);
+}
+
+/* 7. Dracula */
+[data-theme="dracula"] {
+  --background: #1e1f29;
+  --surface: #21222c;
+  --surface-elevated: #282a36;
+  --surface-hover: #313442;
+  --surface-active: #383b4b;
+
+  --foreground: #f8f8f2;
+  --foreground-strong: #ffffff;
+  --muted: #a6adc8;
+  --muted-foreground: #6272a4;
+
+  --primary: #bd93f9;
+  --primary-hover: #caa8fb;
+  --primary-foreground: #1e1f29;
+  --primary-soft: color-mix(in srgb, var(--primary) 16%, transparent);
+
+  --accent: #8be9fd;
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-secondary: #ff79c6;
+  --accent-violet: #bd93f9;
+
+  --border: rgba(248, 248, 242, 0.08);
+  --border-strong: rgba(248, 248, 242, 0.16);
+
+  --success: #50fa7b;
+  --success-soft: color-mix(in srgb, var(--success) 12%, transparent);
+  --warning: #f1fa8c;
+  --warning-soft: color-mix(in srgb, var(--warning) 12%, transparent);
+  --error: #ff5555;
+  --error-soft: color-mix(in srgb, var(--error) 12%, transparent);
+  --info: #8be9fd;
+  --info-soft: color-mix(in srgb, var(--info) 12%, transparent);
+
+  --overlay-backdrop: rgba(20, 21, 28, 0.72);
+  --editor-border: #44475a;
+  --editor-selection: #44475a99;
+
+  --syntax-keyword: #ff79c6;
+  --syntax-string: #f1fa8c;
+  --syntax-number: #bd93f9;
+  --syntax-comment: #6272a4;
+  --syntax-function: #50fa7b;
+  --syntax-type: #8be9fd;
+  --syntax-operator: #ff79c6;
+
+  --scrollbar-thumb: rgba(98, 114, 164, 0.35);
+  --scrollbar-thumb-hover: rgba(98, 114, 164, 0.55);
+}
+
+/* 8. Gruvbox Dark */
+[data-theme="gruvbox-dark"] {
+  --background: #1d2021;
+  --surface: #282828;
+  --surface-elevated: #32302f;
+  --surface-hover: #3c3836;
+  --surface-active: #45403d;
+
+  --foreground: #ebdbb2;
+  --foreground-strong: #fbf1c7;
+  --muted: #bdae93;
+  --muted-foreground: #7c6f64;
+
+  --primary: #d79921;
+  --primary-hover: #fabd2f;
+  --primary-foreground: #1d2021;
+  --primary-soft: color-mix(in srgb, var(--primary) 16%, transparent);
+
+  --accent: #83a598;
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-secondary: #d3869b;
+  --accent-violet: #d3869b;
+
+  --border: rgba(235, 219, 178, 0.09);
+  --border-strong: rgba(235, 219, 178, 0.17);
+
+  --success: #b8bb26;
+  --success-soft: color-mix(in srgb, var(--success) 12%, transparent);
+  --warning: #fabd2f;
+  --warning-soft: color-mix(in srgb, var(--warning) 12%, transparent);
+  --error: #fb4934;
+  --error-soft: color-mix(in srgb, var(--error) 12%, transparent);
+  --info: #83a598;
+  --info-soft: color-mix(in srgb, var(--info) 12%, transparent);
+
+  --overlay-backdrop: rgba(29, 32, 33, 0.72);
+  --editor-border: #504945;
+  --editor-selection: #504945aa;
+
+  --syntax-keyword: #fb4934;
+  --syntax-string: #b8bb26;
+  --syntax-number: #d3869b;
+  --syntax-comment: #928374;
+  --syntax-function: #fabd2f;
+  --syntax-type: #8ec07c;
+  --syntax-operator: #fe8019;
+
+  --scrollbar-thumb: rgba(146, 131, 116, 0.3);
+  --scrollbar-thumb-hover: rgba(146, 131, 116, 0.48);
+}
+
+/* 9. GitHub Light */
+[data-theme="light"],
+[data-theme="github-light"] {
+  --background: #f6f8fa;
+  --surface: #ffffff;
+  --surface-elevated: #f0f3f6;
+  --surface-hover: #eaeef2;
+  --surface-active: #e1e6ec;
+
+  --foreground: #24292f;
+  --foreground-strong: #09090b;
+  --muted: #57606a;
+  --muted-foreground: #6e7781;
+
+  --primary: #0969da;
+  --primary-hover: #0550ae;
+  --primary-foreground: #ffffff;
+  --primary-soft: color-mix(in srgb, var(--primary) 10%, transparent);
+
+  --accent: #0969da;
+  --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+  --accent-secondary: #8250df;
+  --accent-violet: #8250df;
+
+  --border: rgba(27, 31, 36, 0.09);
+  --border-strong: rgba(27, 31, 36, 0.16);
+
+  --success: #1a7f37;
+  --success-soft: color-mix(in srgb, var(--success) 10%, transparent);
+  --warning: #9a6700;
+  --warning-soft: color-mix(in srgb, var(--warning) 10%, transparent);
+  --error: #cf222e;
+  --error-soft: color-mix(in srgb, var(--error) 10%, transparent);
+  --info: #0969da;
+  --info-soft: color-mix(in srgb, var(--info) 10%, transparent);
+
+  --overlay-backdrop: rgba(27, 31, 36, 0.35);
+  --editor-border: #d0d7de;
+  --editor-selection: #0969da24;
+
+  --syntax-keyword: #cf222e;
+  --syntax-string: #0a3069;
+  --syntax-number: #0550ae;
+  --syntax-comment: #6e7781;
+  --syntax-function: #8250df;
+  --syntax-type: #953800;
+  --syntax-operator: #0550ae;
+
+  --shadow-sm: 0 1px 2px rgba(27, 31, 36, 0.05);
+  --shadow-md: 0 8px 24px rgba(27, 31, 36, 0.09);
+  --shadow-lg: 0 20px 56px rgba(27, 31, 36, 0.14);
+  --shadow-glow: 0 1px 2px rgba(27, 31, 36, 0.06);
+
+  --scrollbar-thumb: rgba(110, 119, 129, 0.25);
+  --scrollbar-thumb-hover: rgba(110, 119, 129, 0.42);
+}
+
+/* 10. Catppuccin Latte */
+[data-theme="catppuccin-latte"] {
+  --background: #e6e9ef;
+  --surface: #eff1f5;
+  --surface-elevated: #e6e9ef;
+  --surface-hover: #dce0e8;
+  --surface-active: #ccd0da;
+
+  --foreground: #4c4f69;
+  --foreground-strong: #1e2030;
+  --muted: #6c6f85;
+  --muted-foreground: #8c8fa1;
+
+  --primary: #8839ef;
+  --primary-hover: #7227d6;
+  --primary-foreground: #ffffff;
+  --primary-soft: color-mix(in srgb, var(--primary) 11%, transparent);
+
+  --accent: #1e66f5;
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+  --accent-secondary: #7287fd;
+  --accent-violet: #8839ef;
+
+  --border: rgba(76, 79, 105, 0.11);
+  --border-strong: rgba(76, 79, 105, 0.2);
+
+  --success: #40a02b;
+  --success-soft: color-mix(in srgb, var(--success) 10%, transparent);
+  --warning: #df8e1d;
+  --warning-soft: color-mix(in srgb, var(--warning) 12%, transparent);
+  --error: #d20f39;
+  --error-soft: color-mix(in srgb, var(--error) 10%, transparent);
+  --info: #1e66f5;
+  --info-soft: color-mix(in srgb, var(--info) 10%, transparent);
+
+  --overlay-backdrop: rgba(76, 79, 105, 0.34);
+  --editor-border: #bcc0cc;
+  --editor-selection: #8839ef22;
+
+  --syntax-keyword: #8839ef;
+  --syntax-string: #40a02b;
+  --syntax-number: #fe640b;
+  --syntax-comment: #8c8fa1;
+  --syntax-function: #1e66f5;
+  --syntax-type: #df8e1d;
+  --syntax-operator: #179299;
+
+  --shadow-sm: 0 1px 2px rgba(76, 79, 105, 0.06);
+  --shadow-md: 0 8px 24px rgba(76, 79, 105, 0.1);
+  --shadow-lg: 0 20px 56px rgba(76, 79, 105, 0.16);
+  --shadow-glow: 0 1px 2px rgba(76, 79, 105, 0.06);
+
+  --scrollbar-thumb: rgba(108, 111, 133, 0.25);
+  --scrollbar-thumb-hover: rgba(108, 111, 133, 0.42);
+}

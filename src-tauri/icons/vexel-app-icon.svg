@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <!-- Official Apple-grid macOS rounded-square mask (824x824 centered, ~185px corner radius) -->
+    <clipPath id="macos-squircle">
+      <rect x="88" y="88" width="824" height="824" rx="185" ry="185" />
+    </clipPath>
+
+    <filter id="dock-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.45" />
+    </filter>
+
+    <radialGradient id="bg" cx="50%" cy="48%" r="60%">
+      <stop offset="0%" stop-color="#111625" />
+      <stop offset="55%" stop-color="#0B0F1A" />
+      <stop offset="100%" stop-color="#070A12" />
+    </radialGradient>
+
+    <linearGradient id="v-left-grad" x1="250" y1="260" x2="500" y2="730" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F5FF" />
+      <stop offset="45%" stop-color="#1E96FF" />
+      <stop offset="100%" stop-color="#8B3DFF" />
+    </linearGradient>
+
+    <linearGradient id="v-right-grad" x1="750" y1="260" x2="500" y2="730" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="45%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#9A38F5" />
+    </linearGradient>
+
+    <linearGradient id="slash-grad" x1="650" y1="260" x2="460" y2="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="40%" stop-color="#00F0FF" />
+      <stop offset="100%" stop-color="#6D28D9" />
+    </linearGradient>
+
+    <linearGradient id="bracket-left-grad" x1="240" y1="400" x2="400" y2="590" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00E5FF" />
+      <stop offset="55%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#9333EA" />
+    </linearGradient>
+
+    <linearGradient id="bracket-right-grad" x1="760" y1="400" x2="600" y2="590" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9" />
+      <stop offset="55%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#A855F7" />
+    </linearGradient>
+
+    <filter id="weave-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#05070D" flood-opacity="0.75" />
+    </filter>
+
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer soft shadow matching macOS Dock & Windows Taskbar depth -->
+  <rect x="88" y="88" width="824" height="824" rx="185" ry="185" fill="#070A12" filter="url(#dock-shadow)" />
+
+  <!-- Official VEXEL Logo clipped cleanly inside standard rounded-square icon geometry -->
+  <g clip-path="url(#macos-squircle)">
+    <rect width="1000" height="1000" fill="url(#bg)" />
+    <g id="vexel-logo" stroke-linejoin="miter" transform="translate(500 500) scale(0.92) translate(-500 -500)">
+      <polygon points="248,260 392,260 492,438 456,498 352,312 318,312 372,408 336,430" fill="url(#v-left-grad)" />
+      <polygon points="752,260 608,260 568,332 604,354 648,312 682,312 628,408 664,430" fill="url(#v-right-grad)" />
+      <polygon points="364,380 250,466 250,514 396,608 396,554 310,490 364,448" fill="url(#bracket-left-grad)" filter="url(#weave-shadow)" />
+      <polygon points="636,380 750,466 750,514 604,608 604,554 690,490 636,448" fill="url(#bracket-right-grad)" filter="url(#weave-shadow)" />
+      <path d="M 358,434 L 400,410 L 500,598 L 600,410 L 642,434 L 500,726 Z" fill="url(#v-right-grad)" filter="url(#weave-shadow)" />
+      <path d="M 358,434 L 400,410 L 500,598 L 500,726 Z" fill="url(#v-left-grad)" opacity="0.92" />
+      <polygon points="608,260 652,260 500,598 468,538" fill="url(#slash-grad)" filter="url(#weave-shadow)" />
+      <polygon points="608,260 622,260 494,548 484,528" fill="#9FFBFF" opacity="0.55" filter="url(#glow)" />
+      <rect x="524" y="572" width="58" height="10" rx="2" fill="url(#v-left-grad)" />
+      <rect x="524" y="572" width="58" height="4" rx="1" fill="#FFFFFF" opacity="0.4" />
+    </g>
+    <!-- Subtle inner hairline so dark icon edge remains legible on dark Docks/taskbars -->
+    <rect x="89" y="89" width="822" height="822" rx="184" ry="184" fill="none" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="2" />
+  </g>
+</svg>

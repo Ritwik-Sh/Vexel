@@ -1,0 +1,97 @@
+{
+  "name": "VEXEL Demo Assessment Pack",
+  "bonusTime": 30,
+  "bonusPoints": 5,
+  "questions": [
+    {
+      "question": "Two Sum Indices",
+      "difficulty": "Medium",
+      "description": "Given an array of integers `nums` and an integer `target`, return **indices of the two numbers** such that they add up to `target`.\n\nYou may assume that each input would have **exactly one solution**, and you may not use the same element twice.\n\n### Constraints\n- `2 <= nums.length <= 10^4`\n- `-10^9 <= nums[i] <= 10^9`\n- Return the indices in ascending order.",
+      "className": "Solution",
+      "returnType": "int[]",
+      "inputs": [
+        { "dataType": "int[]", "name": "nums" },
+        { "dataType": "int", "name": "target" }
+      ],
+      "examples": [
+        {
+          "input": [[2, 7, 11, 15], 9],
+          "output": [0, 1],
+          "explanation": "Because nums[0] + nums[1] == 9, we return [0, 1]."
+        },
+        {
+          "input": [[3, 2, 4], 6],
+          "output": [1, 2],
+          "explanation": "nums[1] + nums[2] == 2 + 4 == 6."
+        }
+      ],
+      "testcases": [
+        { "input": [[2, 7, 11, 15], 9], "output": [0, 1], "points": 10 },
+        { "input": [[3, 3], 6], "output": [0, 1], "points": 10 },
+        { "input": [[-3, 4, 3, 90], 0], "output": [0, 2], "points": 15 }
+      ],
+      "bonusPoints": 5,
+      "negatives": 2
+    },
+    {
+      "question": "Valid Palindrome",
+      "difficulty": "Easy",
+      "description": "A phrase is a **palindrome** if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward.\n\nGiven a string `s`, return `true` if it is a palindrome, or `false` otherwise.\n\n```text\n\"A man, a plan, a canal: Panama\" -> \"amanaplanacanalpanama\" -> true\n```",
+      "className": "Solution",
+      "returnType": "boolean",
+      "inputs": [
+        { "dataType": "String", "name": "s" }
+      ],
+      "examples": [
+        {
+          "input": ["A man, a plan, a canal: Panama"],
+          "output": true,
+          "explanation": "\"amanaplanacanalpanama\" reads the same forwards and backwards."
+        },
+        {
+          "input": ["race a car"],
+          "output": false,
+          "explanation": "\"raceacar\" is not a palindrome."
+        }
+      ],
+      "testcases": [
+        { "input": ["A man, a plan, a canal: Panama"], "output": true, "points": 8 },
+        { "input": ["race a car"], "output": false, "points": 8 },
+        { "input": [" "], "output": true, "points": 10 },
+        { "input": ["0P"], "output": false, "points": 14 }
+      ],
+      "bonusPoints": 5,
+      "negatives": 2
+    },
+    {
+      "question": "Sum of Even Numbers",
+      "difficulty": "Easy",
+      "description": "Given an integer `n`, return the **sum of all even integers** from `1` through `n` (inclusive).\n\nIf `n < 2`, return `0`.",
+      "className": "Solution",
+      "returnType": "int",
+      "inputs": [
+        { "dataType": "int", "name": "n" }
+      ],
+      "examples": [
+        {
+          "input": [10],
+          "output": 30,
+          "explanation": "2 + 4 + 6 + 8 + 10 = 30."
+        },
+        {
+          "input": [1],
+          "output": 0,
+          "explanation": "There are no even numbers in [1, 1]."
+        }
+      ],
+      "testcases": [
+        { "input": [10], "output": 30, "points": 5 },
+        { "input": [1], "output": 0, "points": 5 },
+        { "input": [100], "output": 2550, "points": 10 },
+        { "input": [0], "output": 0, "points": 10 }
+      ],
+      "bonusPoints": 3,
+      "negatives": 1
+    }
+  ]
+}

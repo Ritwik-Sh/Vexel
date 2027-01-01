@@ -1,0 +1,261 @@
+@import "./styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+/* Resizable split handle */
+.resize-handle {
+  position: relative;
+  flex-shrink: 0;
+  background-color: var(--border);
+  transition: background-color 140ms ease;
+  z-index: 10;
+}
+
+.resize-handle-vertical {
+  width: 1px;
+  cursor: col-resize;
+}
+
+.resize-handle-vertical::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -3px;
+  right: -3px;
+}
+
+.resize-handle-horizontal {
+  height: 1px;
+  cursor: row-resize;
+}
+
+.resize-handle-horizontal::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -3px;
+  bottom: -3px;
+}
+
+.resize-handle:hover,
+.resize-handle[data-dragging="true"] {
+  background-color: var(--primary);
+}
+
+/* Markdown Typography (strictly token-driven) */
+.vexel-markdown {
+  color: var(--foreground);
+  font-size: 13.75px;
+  line-height: 1.65;
+  user-select: text;
+}
+
+.vexel-markdown h1,
+.vexel-markdown h2,
+.vexel-markdown h3,
+.vexel-markdown h4 {
+  color: var(--foreground-strong);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+}
+
+.vexel-markdown h1 { font-size: 1.35rem; }
+.vexel-markdown h2 { font-size: 1.15rem; }
+.vexel-markdown h3 { font-size: 1.02rem; }
+
+.vexel-markdown p {
+  margin-top: 0.5em;
+  margin-bottom: 0.75em;
+}
+
+.vexel-markdown ul,
+.vexel-markdown ol {
+  margin: 0.5em 0 0.85em 1.25em;
+  padding: 0;
+}
+
+.vexel-markdown ul { list-style-type: disc; }
+.vexel-markdown ol { list-style-type: decimal; }
+.vexel-markdown li { margin-bottom: 0.28em; }
+
+.vexel-markdown strong {
+  color: var(--foreground-strong);
+  font-weight: 600;
+}
+
+.vexel-markdown code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.12em 0.38em;
+  color: var(--foreground-strong);
+}
+
+.vexel-markdown pre {
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  margin: 0.75em 0;
+}
+
+.vexel-markdown pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--foreground);
+}
+
+.vexel-markdown blockquote {
+  border-left: 3px solid var(--primary);
+  background-color: var(--primary-soft);
+  padding: 0.5rem 0.85rem;
+  margin: 0.75em 0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--muted);
+}
+
+.vexel-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75em 0;
+  font-size: 0.88em;
+}
+
+.vexel-markdown th,
+.vexel-markdown td {
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+
+.vexel-markdown th {
+  background-color: var(--surface-elevated);
+  color: var(--foreground-strong);
+  font-weight: 600;
+}
+
+.vexel-markdown hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.25em 0;
+}
+
+.vexel-markdown a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* highlight.js token mapping */
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in,
+.hljs-literal {
+  color: var(--syntax-keyword);
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-addition {
+  color: var(--syntax-string);
+}
+
+.hljs-number,
+.hljs-symbol,
+.hljs-bullet {
+  color: var(--syntax-number);
+}
+
+.hljs-comment,
+.hljs-quote,
+.hljs-meta {
+  color: var(--syntax-comment);
+  font-style: italic;
+}
+
+.hljs-title,
+.hljs-function .hljs-title,
+.hljs-section {
+  color: var(--syntax-function);
+}
+
+.hljs-type,
+.hljs-class .hljs-title,
+.hljs-attr {
+  color: var(--syntax-type);
+}
+
+.hljs-operator,
+.hljs-punctuation {
+  color: var(--syntax-operator);
+}
+
+/* Subtle keyframes */
+@keyframes vexel-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: vexel-fade-in 180ms ease-out;
+}
