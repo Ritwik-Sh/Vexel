@@ -30,7 +30,14 @@ pub struct WindowLockState {
 }
 
 #[cfg(target_os = "macos")]
+static MACOS_KIOSK_ACTIVE: AtomicBool = AtomicBool::new(false);
+
+#[cfg(target_os = "macos")]
 fn set_macos_kiosk_presentation(app: &AppHandle, locked: bool) {
+    // Avoid repeatedly re-applying AppKit presentation options (which rebuilds cursor rects).
+    if MACOS_KIOSK_ACTIVE.swap(locked, Ordering::SeqCst) == locked {
+        return;
+    }
     let _ = app.run_on_main_thread(move || {
         use objc2_app_kit::{NSApplication, NSApplicationPresentationOptions};
         use objc2_foundation::MainThreadMarker;
