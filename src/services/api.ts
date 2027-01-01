@@ -104,4 +104,17 @@ export const api = {
   getPackLogPath: () => invoke<string | null>("get_pack_log_path"),
 
   openPackLogFile: () => invoke<string>("open_pack_log_file"),
+
+  checkForAppUpdates: () =>
+    invoke<import("../types").UpdateCheckResult>("check_for_app_updates"),
+
+  downloadAppUpdate: (params: {
+    downloadUrl: string;
+    filename: string;
+    expectedSha256: string | null;
+    sizeBytes: number | null;
+  }) => invoke<import("../types").UpdateDownloadResult>("download_app_update", params),
+
+  launchAppUpdate: (filePath: string) =>
+    invoke<void>("launch_app_update", { filePath }),
 };

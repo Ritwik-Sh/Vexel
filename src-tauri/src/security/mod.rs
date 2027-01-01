@@ -1,3 +1,5 @@
+pub mod windows_kiosk;
+
 use argon2::{
     password_hash::{rand_core::OsRng, PasswordHash, PasswordHasher, PasswordVerifier, SaltString},
     Argon2,
@@ -6,9 +8,11 @@ use std::sync::Mutex;
 
 use crate::error::{AppError, AppResult};
 
-/// Default administrator account seeded as a salted Argon2id hash on first launch.
-pub const DEFAULT_SETTINGS_USER: &str = "Ritwik";
-const DEFAULT_SETTINGS_PASS: &str = "Ritwik0";
+/// Default administrator accounts seeded as salted Argon2id hashes on first launch.
+pub const DEFAULT_USERS: &[(&str, &str)] = &[
+    ("Ritwik", "Ritwik0"),
+    ("User", "12345678"),
+];
 
 /// Tracks whether the locked settings section is currently unlocked for this session.
 pub struct AuthSession {
@@ -53,11 +57,6 @@ pub fn hash_password(password: &str) -> AppResult<String> {
         .hash_password(password.as_bytes(), &salt)
         .map_err(|e| AppError::Other(format!("Password hashing failed: {e}")))?;
     Ok(hash.to_string())
-}
-
-/// Hash the default initial password on first database bootstrap.
-pub fn hash_default_password() -> AppResult<String> {
-    hash_password(DEFAULT_SETTINGS_PASS)
 }
 
 /// Constant-time Argon2id password verification against a stored PHC hash.

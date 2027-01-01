@@ -259,3 +259,34 @@ export interface CommandPaletteAction {
   disabled?: boolean;
   action: () => void;
 }
+
+export interface UpdateCheckResult {
+  currentVersion: string;
+  latestVersion: string | null;
+  updateAvailable: boolean;
+  hasRelease: boolean;
+  releaseName: string | null;
+  releaseNotes: string | null;
+  releaseUrl: string;
+  publishedAt: string | null;
+  assetName: string | null;
+  assetDownloadUrl: string | null;
+  assetSizeBytes: number | null;
+  assetSha256: string | null;
+  message: string;
+}
+
+export interface UpdateDownloadResult {
+  filePath: string;
+  verifiedSha256: boolean | null;
+  computedSha256: string;
+  sizeBytes: number;
+}
+
+export interface UpdateProgressPayload {
+  downloadedBytes: number;
+  totalBytes: number | null;
+  percent: number | null;
+  stage: string;
+  message: string;
+}

@@ -87,7 +87,11 @@ pub fn apply_fullscreen_lock(
         if locked {
             let _ = window.set_fullscreen(true);
             let _ = window.set_minimizable(false);
+            let _ = window.set_always_on_top(true);
+            crate::security::windows_kiosk::set_windows_kiosk_hook(true);
         } else {
+            crate::security::windows_kiosk::set_windows_kiosk_hook(false);
+            let _ = window.set_always_on_top(false);
             let _ = window.set_minimizable(true);
             let _ = window.set_fullscreen(false);
         }
@@ -476,13 +480,13 @@ pub fn unlock_settings(
     db: State<'_, Database>,
     auth: State<'_, AuthSession>,
 ) -> AppResult<bool> {
-    let (stored_user, stored_hash) = db.get_credentials()?;
-    if username.trim() == stored_user && verify_password(&password, &stored_hash) {
-        auth.set_unlocked(true);
-        Ok(true)
-    } else {
-        Ok(false)
+    if let Some(stored_hash) = db.get_password_hash(username.trim())? {
+        if verify_password(&password, &stored_hash) {
+            auth.set_unlocked(true);
+            return Ok(true);
+        }
     }
+    Ok(false)
 }
 
 #[tauri::command]
@@ -738,4 +742,36 @@ pub async fn download_dependency_installer(
 #[tauri::command]
 pub fn launch_dependency_installer(file_path: String) -> AppResult<()> {
     launch_installer(&file_path)
+}
+
+// ============================================================================
+// Application Updates (GitHub Releases)
+// ============================================================================
+
+#[tauri::command]
+pub async fn check_for_app_updates() -> AppResult<crate::updater::UpdateCheckResult> {
+    crate::updater::check_for_updates().await
+}
+
+#[tauri::command]
+pub async fn download_app_update(
+    app: AppHandle,
+    download_url: String,
+    filename: String,
+    expected_sha256: Option<String>,
+    size_bytes: Option<u64>,
+) -> AppResult<crate::updater::UpdateDownloadResult> {
+    crate::updater::download_update(
+        &app,
+        &download_url,
+        &filename,
+        expected_sha256.as_deref(),
+        size_bytes,
+    )
+    .await
+}
+
+#[tauri::command]
+pub fn launch_app_update(file_path: String) -> AppResult<()> {
+    crate::updater::launch_update_installer(&file_path)
 }

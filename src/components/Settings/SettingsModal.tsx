@@ -1,13 +1,17 @@
 import React, { useEffect, useState } from "react";
+import { listen } from "@tauri-apps/api/event";
+import { openUrl } from "@tauri-apps/plugin-opener";
 import {
   AlertCircle,
   Code,
   Cpu,
+  Download,
   ExternalLink,
   FileJson,
   FileText,
   Info,
   KeyRound,
+  Loader2,
   LogOut,
   Check,
   Maximize2,
@@ -26,8 +30,11 @@ import type {
   DependencyReport,
   ManualAdjustment,
   QuizState,
+  UpdateCheckResult,
+  UpdateDownloadResult,
+  UpdateProgressPayload,
 } from "../../types";
-import { formatHMS, formatPoints, formatTimestamp } from "../../utils/formatters";
+import { formatBytes, formatHMS, formatPoints, formatTimestamp } from "../../utils/formatters";
 import { ConfirmDialog, Modal } from "../Common/Modal";
 import { VexelLogo } from "../Common/VexelLogo";
 import { DependencyPanel } from "../DependencyManager/DependencyPanel";
@@ -85,6 +92,24 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const [adjAmount, setAdjAmount] = useState("5");
   const [adjReason, setAdjReason] = useState("");
   const [feedback, setFeedback] = useState<{ kind: "ok" | "err"; msg: string } | null>(null);
+
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [updateInfo, setUpdateInfo] = useState<UpdateCheckResult | null>(null);
+  const [updateError, setUpdateError] = useState<string | null>(null);
+  const [downloadingUpdate, setDownloadingUpdate] = useState(false);
+  const [updateProgress, setUpdateProgress] = useState<UpdateProgressPayload | null>(null);
+  const [downloadedUpdate, setDownloadedUpdate] = useState<UpdateDownloadResult | null>(null);
+  const [pendingUpdateLaunch, setPendingUpdateLaunch] = useState<UpdateDownloadResult | null>(null);
+
+  useEffect(() => {
+    const unlistenPromise = listen<UpdateProgressPayload>(
+      "update-download-progress",
+      (event) => setUpdateProgress(event.payload)
+    );
+    return () => {
+      unlistenPromise.then((fn) => fn());
+    };
+  }, []);
 
   const [confirmState, setConfirmState] = useState<{
     title: string;
@@ -855,6 +880,156 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </button>
               </div>
 
+              {/* Updates (GitHub Releases) */}
+              <div className="pt-3 border-t border-border space-y-3">
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <div className="text-[12.5px] font-medium text-foreground-strong">
+                      Updates
+                    </div>
+                    <div className="text-[11.5px] text-muted">
+                      Checks github.com/Ritwik-Sh/Vexel for new releases.
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={checkingUpdate || downloadingUpdate}
+                    onClick={async () => {
+                      setCheckingUpdate(true);
+                      setUpdateError(null);
+                      setDownloadedUpdate(null);
+                      setUpdateProgress(null);
+                      try {
+                        const res = await api.checkForAppUpdates();
+                        setUpdateInfo(res);
+                      } catch (e) {
+                        setUpdateError(String(e));
+                      } finally {
+                        setCheckingUpdate(false);
+                      }
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium bg-surface-elevated hover:bg-surface-hover text-foreground shrink-0 disabled:opacity-50 transition-colors"
+                  >
+                    {checkingUpdate ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />
+                    ) : (
+                      <RefreshCw className="w-3.5 h-3.5" />
+                    )}
+                    <span>{checkingUpdate ? "Checking…" : "Check for Updates"}</span>
+                  </button>
+                </div>
+
+                {updateError && (
+                  <div className="pl-3 border-l-2 border-error py-1 text-[11.5px] text-error">
+                    {updateError}
+                  </div>
+                )}
+
+                {updateInfo && (
+                  <div
+                    className={`pl-3 border-l-2 py-1 space-y-2 text-[12px] ${
+                      updateInfo.updateAvailable ? "border-primary" : "border-border-strong"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`font-medium ${
+                          updateInfo.updateAvailable ? "text-primary" : "text-foreground"
+                        }`}
+                      >
+                        {updateInfo.message}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => openUrl(updateInfo.releaseUrl).catch(() => {})}
+                        className="inline-flex items-center gap-1 text-[11px] text-muted hover:text-foreground-strong shrink-0"
+                      >
+                        <span>Releases</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </button>
+                    </div>
+
+                    {updateInfo.updateAvailable && updateInfo.releaseNotes && (
+                      <pre className="text-[11px] font-sans text-muted whitespace-pre-wrap max-h-28 overflow-y-auto">
+                        {updateInfo.releaseNotes}
+                      </pre>
+                    )}
+
+                    {updateProgress && downloadingUpdate && (
+                      <div className="space-y-1">
+                        <div className="flex items-center justify-between text-[11px] text-muted">
+                          <span>{updateProgress.message}</span>
+                          {updateProgress.percent !== null && (
+                            <span className="font-mono">{Math.round(updateProgress.percent)}%</span>
+                          )}
+                        </div>
+                        <div className="w-full h-1 rounded-full bg-surface-elevated overflow-hidden">
+                          <div
+                            className="h-full bg-primary transition-all duration-150"
+                            style={{ width: `${updateProgress.percent ?? 15}%` }}
+                          />
+                        </div>
+                      </div>
+                    )}
+
+                    {updateInfo.updateAvailable &&
+                      updateInfo.assetDownloadUrl &&
+                      updateInfo.assetName && (
+                        <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                          {downloadedUpdate && !downloadingUpdate ? (
+                            <button
+                              type="button"
+                              onClick={() => setPendingUpdateLaunch(downloadedUpdate)}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium bg-success text-background hover:opacity-90"
+                            >
+                              <span>Install Update</span>
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              disabled={downloadingUpdate}
+                              onClick={async () => {
+                                setDownloadingUpdate(true);
+                                setUpdateError(null);
+                                try {
+                                  const dl = await api.downloadAppUpdate({
+                                    downloadUrl: updateInfo.assetDownloadUrl!,
+                                    filename: updateInfo.assetName!,
+                                    expectedSha256: updateInfo.assetSha256,
+                                    sizeBytes: updateInfo.assetSizeBytes,
+                                  });
+                                  setDownloadedUpdate(dl);
+                                  setPendingUpdateLaunch(dl);
+                                } catch (e) {
+                                  setUpdateError(String(e));
+                                } finally {
+                                  setDownloadingUpdate(false);
+                                }
+                              }}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium bg-primary hover:bg-primary-hover text-primary-foreground disabled:opacity-50"
+                            >
+                              {downloadingUpdate ? (
+                                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                              ) : (
+                                <Download className="w-3.5 h-3.5" />
+                              )}
+                              <span>
+                                {downloadingUpdate
+                                  ? "Downloading…"
+                                  : `Download ${updateInfo.assetName}${
+                                      updateInfo.assetSizeBytes
+                                        ? ` (${formatBytes(updateInfo.assetSizeBytes)})`
+                                        : ""
+                                    }`}
+                              </span>
+                            </button>
+                          )}
+                        </div>
+                      )}
+                  </div>
+                )}
+              </div>
+
               {/* About VEXEL */}
               <div className="pt-4 border-t border-border flex items-center gap-3.5">
                 <VexelLogo size={36} />
@@ -863,7 +1038,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     VEXEL
                   </div>
                   <div className="text-[11.5px] text-muted">
-                    Version 1.0.0
+                    Version {updateInfo?.currentVersion ?? "1.0.0"}
                   </div>
                 </div>
               </div>
@@ -871,6 +1046,33 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           )}
         </div>
       </div>
+
+      <ConfirmDialog
+        open={pendingUpdateLaunch !== null}
+        danger={false}
+        title="Launch Update Installer?"
+        description={
+          pendingUpdateLaunch
+            ? `VEXEL downloaded the update to:\n${pendingUpdateLaunch.filePath}\n\n${
+                pendingUpdateLaunch.verifiedSha256
+                  ? "SHA-256 checksum verified."
+                  : "Confirm to launch the official GitHub Release installer."
+              }`
+            : ""
+        }
+        confirmLabel="Launch Installer"
+        onConfirm={async () => {
+          const target = pendingUpdateLaunch;
+          setPendingUpdateLaunch(null);
+          if (!target) return;
+          try {
+            await api.launchAppUpdate(target.filePath);
+          } catch (e) {
+            setUpdateError(String(e));
+          }
+        }}
+        onCancel={() => setPendingUpdateLaunch(null)}
+      />
 
       <ConfirmDialog
         open={confirmState !== null}

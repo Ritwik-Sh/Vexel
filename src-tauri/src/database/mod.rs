@@ -9,7 +9,7 @@ use crate::models::{
     AppSettings, ManualAdjustment, PublicQuestion, QuestionScoreState, QuizState, RawQuestionPack,
     SubmissionHistoryItem,
 };
-use crate::security::{hash_default_password, DEFAULT_SETTINGS_USER};
+use crate::security::{hash_password, DEFAULT_USERS};
 
 pub struct Database {
     conn: Mutex<Connection>,
@@ -37,6 +37,12 @@ impl Database {
             CREATE TABLE IF NOT EXISTS auth_credentials (
                 id INTEGER PRIMARY KEY CHECK (id = 1),
                 username TEXT NOT NULL,
+                password_hash TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS auth_users (
+                username TEXT PRIMARY KEY,
                 password_hash TEXT NOT NULL,
                 updated_at TEXT NOT NULL
             );
@@ -118,16 +124,39 @@ impl Database {
 
     fn seed_defaults(&self) -> AppResult<()> {
         let conn = self.conn.lock().map_err(|_| AppError::Other("DB lock poisoned".into()))?;
-        let exists: Option<i64> = conn
-            .query_row("SELECT id FROM auth_credentials WHERE id = 1", [], |r| r.get(0))
+        let now = Utc::now().to_rfc3339();
+
+        // Migrate any existing single-row auth_credentials entry into auth_users cleanly
+        let legacy: Option<(String, String)> = conn
+            .query_row(
+                "SELECT username, password_hash FROM auth_credentials WHERE id = 1",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )
             .optional()?;
-        if exists.is_none() {
-            let hash = hash_default_password()?;
-            let now = Utc::now().to_rfc3339();
+        if let Some((u, h)) = legacy {
             conn.execute(
-                "INSERT INTO auth_credentials (id, username, password_hash, updated_at) VALUES (1, ?1, ?2, ?3)",
-                params![DEFAULT_SETTINGS_USER, hash, now],
+                "INSERT OR IGNORE INTO auth_users (username, password_hash, updated_at) VALUES (?1, ?2, ?3)",
+                params![u, h, now],
             )?;
+        }
+
+        // Seed all default users as salted Argon2id hashes if not already present
+        for (username, password) in DEFAULT_USERS {
+            let exists: Option<String> = conn
+                .query_row(
+                    "SELECT username FROM auth_users WHERE username = ?1",
+                    params![username],
+                    |r| r.get(0),
+                )
+                .optional()?;
+            if exists.is_none() {
+                let hash = hash_password(password)?;
+                conn.execute(
+                    "INSERT INTO auth_users (username, password_hash, updated_at) VALUES (?1, ?2, ?3)",
+                    params![username, hash, now],
+                )?;
+            }
         }
 
         let settings_exists: Option<String> = conn
@@ -147,13 +176,14 @@ impl Database {
     // Authentication
     // ------------------------------------------------------------------------
 
-    pub fn get_credentials(&self) -> AppResult<(String, String)> {
+    pub fn get_password_hash(&self, username: &str) -> AppResult<Option<String>> {
         let conn = self.conn.lock().map_err(|_| AppError::Other("DB lock poisoned".into()))?;
         conn.query_row(
-            "SELECT username, password_hash FROM auth_credentials WHERE id = 1",
-            [],
-            |r| Ok((r.get(0)?, r.get(1)?)),
+            "SELECT password_hash FROM auth_users WHERE username = ?1",
+            params![username],
+            |r| r.get(0),
         )
+        .optional()
         .map_err(AppError::from)
     }
 
@@ -967,6 +997,25 @@ mod tests {
         db.reset_entire_quiz(&pack_id).unwrap();
         assert!(!db.get_quiz_state().unwrap().quiz_started);
         assert_eq!(db.get_elapsed_ms().unwrap(), 0);
+
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn seeds_both_default_settings_users() {
+        let dir = std::env::temp_dir().join(format!("vexel-auth-test-{}", Uuid::new_v4()));
+        let db_path = dir.join("vexel.db");
+        let db = Database::open(&db_path).unwrap();
+
+        let ritwik_hash = db.get_password_hash("Ritwik").unwrap().unwrap();
+        assert!(crate::security::verify_password("Ritwik0", &ritwik_hash));
+        assert!(!crate::security::verify_password("12345678", &ritwik_hash));
+
+        let user_hash = db.get_password_hash("User").unwrap().unwrap();
+        assert!(crate::security::verify_password("12345678", &user_hash));
+        assert!(!crate::security::verify_password("Ritwik0", &user_hash));
+
+        assert!(db.get_password_hash("Unknown").unwrap().is_none());
 
         let _ = std::fs::remove_dir_all(&dir);
     }

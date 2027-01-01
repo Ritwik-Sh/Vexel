@@ -6,6 +6,7 @@ pub mod execution;
 pub mod logging;
 pub mod models;
 pub mod security;
+pub mod updater;
 pub mod validation;
 
 use std::sync::atomic::Ordering;
@@ -110,11 +111,15 @@ pub fn run() {
             commands::launch_dependency_installer,
             commands::get_pack_log_path,
             commands::open_pack_log_file,
+            commands::check_for_app_updates,
+            commands::download_app_update,
+            commands::launch_app_update,
         ])
         .build(tauri::generate_context!())
         .expect("Error while building VEXEL application")
         .run(|app_handle, event| match event {
             RunEvent::ExitRequested { .. } | RunEvent::Exit => {
+                security::windows_kiosk::set_windows_kiosk_hook(false);
                 if let Some(db) = app_handle.try_state::<Database>() {
                     let _ = db.pause_timer_session();
                 }
