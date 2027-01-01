@@ -58,6 +58,16 @@ pub fn run() {
                     let _ = db.pause_timer_session();
                 }
             }
+            WindowEvent::Focused(true) => {
+                let app = window.app_handle();
+                if let Some(state) = app.try_state::<WindowLockState>() {
+                    if state.locked.load(Ordering::SeqCst) {
+                        if let Some(ww) = app.get_webview_window(window.label()) {
+                            apply_fullscreen_lock(app, &ww, &state, true);
+                        }
+                    }
+                }
+            }
             WindowEvent::Resized(_) => {
                 let app = window.app_handle();
                 if let Some(state) = app.try_state::<WindowLockState>() {

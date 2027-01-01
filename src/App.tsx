@@ -459,16 +459,24 @@ export default function App() {
         return;
       }
 
-      // Block macOS native fullscreen toggle (Ctrl+Cmd+F) & minimize (Cmd+M) while locked
+      // Block macOS native fullscreen toggle (Ctrl+Cmd+F), minimize (Cmd+M), and hide (Cmd+H) while locked
       if (settings.fullscreenLocked && isMac) {
         if (e.metaKey && e.ctrlKey && e.key.toLowerCase() === "f") {
           e.preventDefault();
+          e.stopPropagation();
           showToast("Fullscreen is locked. Unlock it inside Settings → Window.");
           return;
         }
-        if (e.metaKey && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "m") {
+        if (e.metaKey && !e.shiftKey && !e.altKey && !e.ctrlKey && e.key.toLowerCase() === "m") {
           e.preventDefault();
+          e.stopPropagation();
           showToast("Window minimize is disabled while fullscreen is locked.");
+          return;
+        }
+        if (e.metaKey && !e.shiftKey && !e.altKey && !e.ctrlKey && e.key.toLowerCase() === "h") {
+          e.preventDefault();
+          e.stopPropagation();
+          showToast("Hiding VEXEL is disabled while fullscreen is locked.");
           return;
         }
       }

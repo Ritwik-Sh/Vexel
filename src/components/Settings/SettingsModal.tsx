@@ -13,7 +13,6 @@ import {
   KeyRound,
   Loader2,
   LogOut,
-  Check,
   Maximize2,
   Plus,
   Minus,
@@ -818,7 +817,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         onClick={() => updateSetting("theme", t.id)}
                         className={`flex items-center justify-between gap-3 px-3 py-2 rounded text-left transition-colors ${
                           active
-                            ? "bg-surface-active text-foreground-strong"
+                            ? "bg-primary text-primary-foreground"
                             : "hover:bg-surface-hover text-foreground"
                         }`}
                       >
@@ -836,12 +835,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                             {t.label}
                           </span>
                         </div>
-                        <div className="flex items-center gap-2 shrink-0">
-                          <span className="text-[10.5px] text-muted-foreground capitalize">
-                            {t.kind}
-                          </span>
-                          {active && <Check className="w-3.5 h-3.5 text-primary" />}
-                        </div>
+                        <span
+                          className={`text-[10.5px] capitalize shrink-0 ${
+                            active ? "text-primary-foreground opacity-80" : "text-muted-foreground"
+                          }`}
+                        >
+                          {t.kind}
+                        </span>
                       </button>
                     );
                   })}

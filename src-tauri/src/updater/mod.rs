@@ -130,7 +130,7 @@ fn pick_platform_asset(assets: &[serde_json::Value]) -> Option<(String, String, 
 }
 
 pub async fn check_for_updates() -> AppResult<UpdateCheckResult> {
-    let current_version = env!("CARGO_PKG_VERSION").to_string();
+    let current_version = include_str!("../../../VERSION").trim().to_string();
     let api_url = format!(
         "https://api.github.com/repos/{GITHUB_OWNER}/{GITHUB_REPO}/releases/latest"
     );
